@@ -11,7 +11,9 @@ export function HomePage() {
     const navigate = useNavigate();
 
     const lunarEvents = useStore((s) => s.lunarEvents);
-    const years = [2025, 2026];
+    const today = new Date();
+    const currentYear = today.getFullYear();
+    const years = [currentYear, currentYear + 1];
     let events: SolarEvent[] = [];
     for (const year of years) {
         for (const lunarEvent of lunarEvents) {
@@ -27,7 +29,6 @@ export function HomePage() {
         }
     }
     // filter events
-    const today = new Date();
     const start = addDays(today, -1);
     const end = addDays(today, 366);
 
